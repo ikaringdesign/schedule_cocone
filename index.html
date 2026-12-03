@@ -738,19 +738,75 @@
     },
     textMaxWidth: 690,
     innerCoords: {
+    mon: {
     dateOn: [98, 48],
     dateOff: [98, 45],
     title: [437, 44],
-    sub: [437, 81],
-    time: [780, 81],
-    icon: [807, -1],
+    sub: [437, 82],
+    time: [780, 83],
+    icon: [818, 9],
     amPm: [710, 82]
+    },
+    tue: {
+    dateOn: [98, 48],
+    dateOff: [98, 45],
+    title: [437, 44],
+    sub: [437, 82],
+    time: [780, 83],
+    icon: [818, 9],
+    amPm: [710, 82]
+    },
+    wed: {
+    dateOn: [98, 48],
+    dateOff: [98, 45],
+    title: [437, 44],
+    sub: [437, 82],
+    time: [780, 83],
+    icon: [818, 9],
+    amPm: [710, 82]
+    },
+    thu: {
+    dateOn: [98, 48],
+    dateOff: [98, 45],
+    title: [437, 44],
+    sub: [437, 82],
+    time: [780, 83],
+    icon: [818, 9],
+    amPm: [710, 82]
+    },
+    fri: {
+    dateOn: [98, 48],
+    dateOff: [98, 45],
+    title: [437, 44],
+    sub: [437, 82],
+    time: [780, 83],
+    icon: [818, 9],
+    amPm: [710, 82]
+    },
+    sat: {
+    dateOn: [98, 48],
+    dateOff: [98, 45],
+    title: [437, 44],
+    sub: [437, 82],
+    time: [780, 83],
+    icon: [818, 9],
+    amPm: [710, 82]
+    },
+    sun: {
+    dateOn: [98, 48],
+    dateOff: [98, 45],
+    title: [437, 44],
+    sub: [437, 82],
+    time: [780, 83],
+    icon: [818, 9],
+    amPm: [710, 82]
+    }
     },
     topDateCoords: {
     startMonth: [1290, 58],
     startDate: [1295, 93],
-    endMonth: [1512, 38],
-    endDate: [1516, 75]
+    endMonth: [1511, 39],
+    endDate: [1516, 76]
     },
     dateRangeStartCoords: [0, 0],
     dateRangeEndCoords: [0, 0],
@@ -763,12 +819,12 @@
     },
     iconSize: [60, 54],
     artistLabelCoords: [1638, 12],
-    artistCoords: [1459, 965],
+    artistCoords: [1465, 1000],
     artistBgImage: 'image/artist_bg.png',
     artistBgUse: true,
     artistBgAlign: 'left',
-    artistPadding: [128, 0, 20, 0],
-    artistBgSlice: [120, 40],
+    artistPadding: [122, 0, 20, 0],
+    artistBgSlice: [112, 11],
     dayConfig: {
     mon: {
     boxCoords: [98, 220],
@@ -817,11 +873,12 @@
     amPmImage: null,
     dayDatePad: true,
     topDateSplit: true,
+    artistBgKeepHeight: true,
     topMonthAbbr: 'upper',
     artistTextOffsetY: 2,
     timeGroup: null,
     dateRangeSep: '',
-    artByText: 'Art by',
+    artByText: 'art by',
     showArtBy: true
     };
     const canvas = document.getElementById('previewCanvas');
@@ -855,7 +912,7 @@
     function drawJoinedRange(ctx,segs,xy){const base=segs[0][1]||{};if(base.enabled===false)return;const ws=segs.map(([t,st])=>{st=st||base;ctx.font=st.weight+' '+st.size+' "'+st.font+'"';if('letterSpacing'in ctx)ctx.letterSpacing=st.letterSpacing||'0px';return ctx.measureText(t).width;});if('letterSpacing'in ctx)ctx.letterSpacing='0px';const total=ws.reduce((a,b)=>a+b,0);const rad=base.rotate?base.rotate*Math.PI/180:0;ctx.save();ctx.translate(xy[0],xy[1]);if(rad)ctx.rotate(rad);ctx.textBaseline='middle';let cx=base.align==='center'?-total/2:base.align==='right'?-total:0;segs.forEach(([t,st],i)=>{st=Object.assign({},st||base,{align:'left',rotate:0,enabled:true});drawSingleText(ctx,t,cx,0,st);cx+=ws[i];});ctx.restore();}
     function draw3SliceHorizontal(ctx,img,x,y,w,h,leftSlice,rightSlice){if(!img||!img.width)return;const sw2=img.width-leftSlice-rightSlice;const dw2=Math.ceil(w)-leftSlice-rightSlice;if(sw2<0)return;if(dw2<0){const k=Math.ceil(w)/(leftSlice+rightSlice),lw=Math.round(leftSlice*k);ctx.drawImage(img,0,0,leftSlice,img.height,Math.floor(x),Math.floor(y),lw,Math.ceil(h));ctx.drawImage(img,img.width-rightSlice,0,rightSlice,img.height,Math.floor(x)+lw,Math.floor(y),Math.ceil(w)-lw,Math.ceil(h));return;}const dx=Math.floor(x),dy=Math.floor(y),dh=Math.ceil(h);ctx.drawImage(img,0,0,leftSlice,img.height,dx,dy,leftSlice,dh);ctx.drawImage(img,leftSlice,0,sw2,img.height,dx+leftSlice-0.5,dy,dw2+1,dh);ctx.drawImage(img,leftSlice+sw2,0,rightSlice,img.height,dx+leftSlice+dw2,dy,rightSlice,dh);}
     let fontsReady=false;
-    async function drawSchedule(){if(!fontsReady){needsRedraw=true;return;}if(isDrawing){needsRedraw=true;return;}isDrawing=true;try{const[mainBg,iconChzzk,iconYoutube,iconTwitch,iconSoop,iconCime,artistBgImg]=await Promise.all([getCachedImage(config.imgSrc),getCachedImage(config.platforms.chzzk),getCachedImage(config.platforms.youtube),getCachedImage(config.platforms.twitch),getCachedImage(config.platforms.soop),getCachedImage(config.platforms.cime),getCachedImage(config.artistBgImage)]);ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height);if(uploadedIllust){const w=uploadedIllust.width*imgState.scale;const h=uploadedIllust.height*imgState.scale;const cx=imgState.x+w/2;const cy=imgState.y+h/2;ctx.save();ctx.translate(cx,cy);if(imgState.rotate)ctx.rotate(imgState.rotate*Math.PI/180);ctx.scale(imgState.flipH?-1:1,imgState.flipV?-1:1);ctx.drawImage(uploadedIllust,-w/2,-h/2,w,h);ctx.restore();}if(!mainBg){ctx.fillStyle="#333333";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle="#ff6b6b";ctx.font="bold 50px 'Malgun Gothic'";ctx.textAlign="center";ctx.fillText("배경 이미지(image/bg.png)를 찾을 수 없습니다!",canvas.width/2,canvas.height/2-50);}else{ctx.drawImage(mainBg,0,0,canvas.width,canvas.height);}if(weekData.startMonth){const tc=config.topDateCoords;ctx.textBaseline="middle";drawSingleText(ctx,fmtTopMonth(weekData.startMonth),tc.startMonth[0],tc.startMonth[1],config.textStyles.topMonth);drawSingleText(ctx,fmtTopMonth(weekData.endMonth),tc.endMonth[0],tc.endMonth[1],config.topDateSplit?(config.textStyles.topMonthEnd||config.textStyles.topMonth):config.textStyles.topMonth);drawSingleText(ctx,weekData.startDate,tc.startDate[0],tc.startDate[1],config.textStyles.topDay);drawSingleText(ctx,weekData.endDate,tc.endDate[0],tc.endDate[1],config.topDateSplit?(config.textStyles.topDayEnd||config.textStyles.topDay):config.textStyles.topDay);const startText=weekData.startMonth+'.'+weekData.startDate;const endText=weekData.endMonth+'.'+weekData.endDate;if(config.dateRangeSep&&config.dateRangeStartCoords){drawJoinedRange(ctx,[[startText,config.textStyles.dateRangeStart],[config.dateRangeSep,config.textStyles.dateRangeSep||config.textStyles.dateRangeStart],[endText,config.textStyles.dateRangeEnd||config.textStyles.dateRangeStart]],config.dateRangeStartCoords);}else{if(config.dateRangeStartCoords){const[sx,sy]=config.dateRangeStartCoords;drawSingleText(ctx,startText,sx,sy,config.textStyles.dateRangeStart||{});}if(config.dateRangeEndCoords){const[ex,ey]=config.dateRangeEndCoords;drawSingleText(ctx,endText,ex,ey,config.textStyles.dateRangeEnd||{});}}}const iconMap={chzzk:iconChzzk,youtube:iconYoutube,twitch:iconTwitch,soop:iconSoop,cime:iconCime};ctx.textBaseline="middle";for(const[i,day]of['mon','tue','wed','thu','fri','sat','sun'].entries()){const dc=config.dayConfig[day];if(!dc)continue;const[boxX,boxY]=dc.boxCoords;const[boxW,boxH]=dc.boxSize;const isOnline=document.getElementById(day+'_type').checked;const boxImg=await getCachedImage(isOnline?dc.boxOn:dc.boxOff);if(boxImg){ctx.drawImage(boxImg,boxX,boxY,boxW,boxH);}if(weekData.dayTexts[i]){const dateStyle=isOnline?(config.textStyles.dayDateOn||config.textStyles.dayDate):(config.textStyles.dayDateOff||config.textStyles.dayDate);const _icDate=config.innerCoords[day]||config.innerCoords;const dateCoords=isOnline?_icDate.dateOn:_icDate.dateOff;drawSingleText(ctx,weekData.dayTexts[i],boxX+dateCoords[0],boxY+dateCoords[1],dateStyle);}if(isOnline){const _ic=config.innerCoords[day]||config.innerCoords;const main=document.getElementById(day).value;const sub=(config.textStyles.subTitle&&config.textStyles.subTitle.enabled===false)?'':document.getElementById(day+'_sub').value;if(main){const parsedMain=applySizeTag(main,config.textStyles.mainTitle);const titleY=sub?_ic.title[1]:(_ic.title[1]+_ic.sub[1])/2;wrapText(ctx,parsedMain.text,boxX+_ic.title[0],boxY+titleY,config.textMaxWidth,parsedMain.style);}if(sub){const parsedSub=applySizeTag(sub,config.textStyles.subTitle);wrapText(ctx,parsedSub.text,boxX+_ic.sub[0],boxY+_ic.sub[1],config.textMaxWidth,parsedSub.style);}const time=document.getElementById(day+'_time').value;if(time&&!config.timeGroup)drawSingleText(ctx,to12Hour(time),boxX+_ic.time[0],boxY+_ic.time[1],config.textStyles.time);const icon=iconMap[document.getElementById(day+'_platform').value];if(icon)ctx.drawImage(icon,boxX+_ic.icon[0],boxY+_ic.icon[1],config.iconSize[0],config.iconSize[1]);const _tval=document.getElementById(day+'_time')?.value||'';const _th=parseInt(_tval.split(':')[0]||'-1');const dayAmPm=config.time24h?'':(_th>=0?(_th<12?'AM':'PM'):'');if(config.timeGroup){await drawTimeGroup(ctx,time?to12Hour(time):'',dayAmPm,boxX,boxY,_ic);}else if(dayAmPm&&_ic.amPm&&(_ic.amPm[0]||_ic.amPm[1])){const _ampmImg=config.amPmImage?await getCachedImage(config.amPmImage[dayAmPm]):null;if(_ampmImg){ctx.drawImage(_ampmImg,Math.round(boxX+_ic.amPm[0]-_ampmImg.width/2),Math.round(boxY+_ic.amPm[1]-_ampmImg.height/2));}else drawSingleText(ctx,dayAmPm,boxX+_ic.amPm[0],boxY+_ic.amPm[1],config.textStyles.amPm||config.textStyles.time);}}}const artistName=document.getElementById('artistName').value;if(artistName){ctx.textBaseline="middle";const nStyle=config.textStyles.artist;const abStyle=config.textStyles.artBy||config.textStyles.artistLabel;const artByText=config.artByText||"Art by";const showArtBy=config.showArtBy!==false;ctx.font=abStyle.weight+' '+abStyle.size+' "'+abStyle.font+'"';if('letterSpacing'in ctx)ctx.letterSpacing=abStyle.letterSpacing||"0px";const artbyW=showArtBy?ctx.measureText(artByText+' ').width:0;ctx.font=nStyle.weight+' '+nStyle.size+' "'+nStyle.font+'"';if('letterSpacing'in ctx)ctx.letterSpacing=nStyle.letterSpacing||"0px";const nameW=ctx.measureText(artistName).width;const totalW=artbyW+nameW;const _ap=config.artistPadding.length>=4?config.artistPadding:[config.artistPadding[0],config.artistPadding[1],config.artistPadding[0],config.artistPadding[1]];const boxW=totalW+_ap[0]+_ap[2];const boxH=Math.max(parseInt(nStyle.size),parseInt(abStyle.size))+_ap[1]+_ap[3];const _ac=config.artistCoords;let boxX;if(nStyle.align==='left')boxX=0;else if(nStyle.align==='center')boxX=-boxW/2;else boxX=-boxW;const boxY=-boxH;const rad=nStyle.rotate?nStyle.rotate*Math.PI/180:0;ctx.save();ctx.translate(_ac[0],_ac[1]);if(rad)ctx.rotate(rad);if(artistBgImg){draw3SliceHorizontal(ctx,artistBgImg,boxX,boxY,boxW,boxH,config.artistBgSlice[0],config.artistBgSlice[1]);}const midY=boxY+_ap[1]+(boxH-_ap[1]-_ap[3])/2+(config.artistTextOffsetY!=null?config.artistTextOffsetY:2);let curX=boxX+_ap[0];ctx.textBaseline='middle';if(showArtBy){ctx.font=abStyle.weight+' '+abStyle.size+' "'+abStyle.font+'"';if('letterSpacing'in ctx)ctx.letterSpacing=abStyle.letterSpacing||"0px";ctx.textAlign='left';ctx.fillStyle=abStyle.color;ctx.fillText(artByText+' ',curX,midY);curX+=artbyW;}ctx.font=nStyle.weight+' '+nStyle.size+' "'+nStyle.font+'"';if('letterSpacing'in ctx)ctx.letterSpacing=nStyle.letterSpacing||"0px";ctx.textAlign='left';ctx.fillStyle=nStyle.color;ctx.fillText(artistName,curX,midY);if('letterSpacing'in ctx)ctx.letterSpacing="0px";ctx.restore();}}finally{isDrawing=false;if(needsRedraw){needsRedraw=false;drawSchedule();}}}
+    async function drawSchedule(){if(!fontsReady){needsRedraw=true;return;}if(isDrawing){needsRedraw=true;return;}isDrawing=true;try{const[mainBg,iconChzzk,iconYoutube,iconTwitch,iconSoop,iconCime,artistBgImg]=await Promise.all([getCachedImage(config.imgSrc),getCachedImage(config.platforms.chzzk),getCachedImage(config.platforms.youtube),getCachedImage(config.platforms.twitch),getCachedImage(config.platforms.soop),getCachedImage(config.platforms.cime),getCachedImage(config.artistBgImage)]);ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height);if(uploadedIllust){const w=uploadedIllust.width*imgState.scale;const h=uploadedIllust.height*imgState.scale;const cx=imgState.x+w/2;const cy=imgState.y+h/2;ctx.save();ctx.translate(cx,cy);if(imgState.rotate)ctx.rotate(imgState.rotate*Math.PI/180);ctx.scale(imgState.flipH?-1:1,imgState.flipV?-1:1);ctx.drawImage(uploadedIllust,-w/2,-h/2,w,h);ctx.restore();}if(!mainBg){ctx.fillStyle="#333333";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle="#ff6b6b";ctx.font="bold 50px 'Malgun Gothic'";ctx.textAlign="center";ctx.fillText("배경 이미지(image/bg.png)를 찾을 수 없습니다!",canvas.width/2,canvas.height/2-50);}else{ctx.drawImage(mainBg,0,0,canvas.width,canvas.height);}if(weekData.startMonth){const tc=config.topDateCoords;ctx.textBaseline="middle";drawSingleText(ctx,fmtTopMonth(weekData.startMonth),tc.startMonth[0],tc.startMonth[1],config.textStyles.topMonth);drawSingleText(ctx,fmtTopMonth(weekData.endMonth),tc.endMonth[0],tc.endMonth[1],config.topDateSplit?(config.textStyles.topMonthEnd||config.textStyles.topMonth):config.textStyles.topMonth);drawSingleText(ctx,weekData.startDate,tc.startDate[0],tc.startDate[1],config.textStyles.topDay);drawSingleText(ctx,weekData.endDate,tc.endDate[0],tc.endDate[1],config.topDateSplit?(config.textStyles.topDayEnd||config.textStyles.topDay):config.textStyles.topDay);const startText=weekData.startMonth+'.'+weekData.startDate;const endText=weekData.endMonth+'.'+weekData.endDate;if(config.dateRangeSep&&config.dateRangeStartCoords){drawJoinedRange(ctx,[[startText,config.textStyles.dateRangeStart],[config.dateRangeSep,config.textStyles.dateRangeSep||config.textStyles.dateRangeStart],[endText,config.textStyles.dateRangeEnd||config.textStyles.dateRangeStart]],config.dateRangeStartCoords);}else{if(config.dateRangeStartCoords){const[sx,sy]=config.dateRangeStartCoords;drawSingleText(ctx,startText,sx,sy,config.textStyles.dateRangeStart||{});}if(config.dateRangeEndCoords){const[ex,ey]=config.dateRangeEndCoords;drawSingleText(ctx,endText,ex,ey,config.textStyles.dateRangeEnd||{});}}}const iconMap={chzzk:iconChzzk,youtube:iconYoutube,twitch:iconTwitch,soop:iconSoop,cime:iconCime};ctx.textBaseline="middle";for(const[i,day]of['mon','tue','wed','thu','fri','sat','sun'].entries()){const dc=config.dayConfig[day];if(!dc)continue;const[boxX,boxY]=dc.boxCoords;const[boxW,boxH]=dc.boxSize;const isOnline=document.getElementById(day+'_type').checked;const boxImg=await getCachedImage(isOnline?dc.boxOn:dc.boxOff);if(boxImg){ctx.drawImage(boxImg,boxX,boxY,boxW,boxH);}if(weekData.dayTexts[i]){const dateStyle=isOnline?(config.textStyles.dayDateOn||config.textStyles.dayDate):(config.textStyles.dayDateOff||config.textStyles.dayDate);const _icDate=config.innerCoords[day]||config.innerCoords;const dateCoords=isOnline?_icDate.dateOn:_icDate.dateOff;drawSingleText(ctx,weekData.dayTexts[i],boxX+dateCoords[0],boxY+dateCoords[1],dateStyle);}if(isOnline){const _ic=config.innerCoords[day]||config.innerCoords;const main=document.getElementById(day).value;const sub=(config.textStyles.subTitle&&config.textStyles.subTitle.enabled===false)?'':document.getElementById(day+'_sub').value;if(main){const parsedMain=applySizeTag(main,config.textStyles.mainTitle);const titleY=sub?_ic.title[1]:(_ic.title[1]+_ic.sub[1])/2;wrapText(ctx,parsedMain.text,boxX+_ic.title[0],boxY+titleY,config.textMaxWidth,parsedMain.style);}if(sub){const parsedSub=applySizeTag(sub,config.textStyles.subTitle);wrapText(ctx,parsedSub.text,boxX+_ic.sub[0],boxY+_ic.sub[1],config.textMaxWidth,parsedSub.style);}const time=document.getElementById(day+'_time').value;if(time&&!config.timeGroup)drawSingleText(ctx,to12Hour(time),boxX+_ic.time[0],boxY+_ic.time[1],config.textStyles.time);const icon=iconMap[document.getElementById(day+'_platform').value];if(icon)ctx.drawImage(icon,boxX+_ic.icon[0],boxY+_ic.icon[1],config.iconSize[0],config.iconSize[1]);const _tval=document.getElementById(day+'_time')?.value||'';const _th=parseInt(_tval.split(':')[0]||'-1');const dayAmPm=config.time24h?'':(_th>=0?(_th<12?'AM':'PM'):'');if(config.timeGroup){await drawTimeGroup(ctx,time?to12Hour(time):'',dayAmPm,boxX,boxY,_ic);}else if(dayAmPm&&_ic.amPm&&(_ic.amPm[0]||_ic.amPm[1])){const _ampmImg=config.amPmImage?await getCachedImage(config.amPmImage[dayAmPm]):null;if(_ampmImg){ctx.drawImage(_ampmImg,Math.round(boxX+_ic.amPm[0]-_ampmImg.width/2),Math.round(boxY+_ic.amPm[1]-_ampmImg.height/2));}else drawSingleText(ctx,dayAmPm,boxX+_ic.amPm[0],boxY+_ic.amPm[1],config.textStyles.amPm||config.textStyles.time);}}}const artistName=document.getElementById('artistName').value;if(artistName){ctx.textBaseline="middle";const nStyle=config.textStyles.artist;const abStyle=config.textStyles.artBy||config.textStyles.artistLabel;const artByText=config.artByText||"art by";const showArtBy=config.showArtBy!==false;ctx.font=abStyle.weight+' '+abStyle.size+' "'+abStyle.font+'"';if('letterSpacing'in ctx)ctx.letterSpacing=abStyle.letterSpacing||"0px";const artbyW=showArtBy?ctx.measureText(artByText+' ').width:0;ctx.font=nStyle.weight+' '+nStyle.size+' "'+nStyle.font+'"';if('letterSpacing'in ctx)ctx.letterSpacing=nStyle.letterSpacing||"0px";const nameW=ctx.measureText(artistName).width;const totalW=artbyW+nameW;const _ap=config.artistPadding.length>=4?config.artistPadding:[config.artistPadding[0],config.artistPadding[1],config.artistPadding[0],config.artistPadding[1]];let boxW=totalW+_ap[0]+_ap[2];let boxH=Math.max(parseInt(nStyle.size),parseInt(abStyle.size))+_ap[1]+_ap[3];if(artistBgImg){if(config.artistBgKeepHeight)boxH=artistBgImg.height;boxW=Math.max(boxW,config.artistBgSlice[0]+config.artistBgSlice[1]+1);}const _ac=config.artistCoords;let boxX;if(nStyle.align==='left')boxX=0;else if(nStyle.align==='center')boxX=-boxW/2;else boxX=-boxW;const boxY=-boxH;const rad=nStyle.rotate?nStyle.rotate*Math.PI/180:0;ctx.save();ctx.translate(_ac[0],_ac[1]);if(rad)ctx.rotate(rad);if(artistBgImg){draw3SliceHorizontal(ctx,artistBgImg,boxX,boxY,boxW,boxH,config.artistBgSlice[0],config.artistBgSlice[1]);}const midY=boxY+_ap[1]+(boxH-_ap[1]-_ap[3])/2+(config.artistTextOffsetY!=null?config.artistTextOffsetY:2);let curX=boxX+_ap[0];ctx.textBaseline='middle';if(showArtBy){ctx.font=abStyle.weight+' '+abStyle.size+' "'+abStyle.font+'"';if('letterSpacing'in ctx)ctx.letterSpacing=abStyle.letterSpacing||"0px";ctx.textAlign='left';ctx.fillStyle=abStyle.color;ctx.fillText(artByText+' ',curX,midY);curX+=artbyW;}ctx.font=nStyle.weight+' '+nStyle.size+' "'+nStyle.font+'"';if('letterSpacing'in ctx)ctx.letterSpacing=nStyle.letterSpacing||"0px";ctx.textAlign='left';ctx.fillStyle=nStyle.color;ctx.fillText(artistName,curX,midY);if('letterSpacing'in ctx)ctx.letterSpacing="0px";ctx.restore();}}finally{isDrawing=false;if(needsRedraw){needsRedraw=false;drawSchedule();}}}
     function saveData(showAlert=false){const data={};document.querySelectorAll('.sched-input,.sched-select').forEach(el=>{data[el.id]=el.value;});document.querySelectorAll('.sched-toggle').forEach(chk=>{data[chk.id]=chk.checked;});data.illust=illustBase64;data.imgState=imgState;try{localStorage.setItem('scheduleDataFinal',JSON.stringify(data));}catch{data.illust=null;localStorage.setItem('scheduleDataFinal',JSON.stringify(data));if(showAlert)alert("첨부된 이미지 용량이 커서 브라우저에 임시 저장할 수 없습니다.");}}
     function loadData(){const saved=localStorage.getItem('scheduleDataFinal');if(!saved)return;const data=JSON.parse(saved);for(const key in data){if(key==='imgState'||key==='illust')continue;const el=document.getElementById(key);if(el)el.type==='checkbox'?(el.checked=data[key]):(el.value=data[key]);}if(data.imgState)imgState=data.imgState;if(data.illust){illustBase64=data.illust;loadIllustImage(illustBase64,false);document.getElementById('uploadFileName').textContent="저장된 일러스트 불러옴";document.getElementById('dropZone').style.display='none';document.getElementById('uploadPreview').style.display='block';document.getElementById('imageControlPanel').style.display='block';canvas.classList.add('draggable');}if(document.getElementById('weekPicker').value)handleDateSelect();['mon','tue','wed','thu','fri','sat','sun'].forEach(day=>{toggleInputs(day);const ti=document.getElementById(day+'_time');const tb=document.getElementById(day+'_timebtn');if(ti&&tb&&ti.value)tb.textContent=ti.value;});}
     function clearData(){if(!confirm("모든 텍스트를 초기화하시겠습니까?"))return;document.querySelectorAll('.sched-input').forEach(el=>{el.value='';});document.querySelectorAll('.platform-select').forEach(el=>{el.value='none';});document.querySelectorAll('.sched-toggle').forEach(toggle=>{toggle.checked=true;toggleInputs(toggle.id.replace('_type',''));});removeIllust();['mon','tue','wed','thu','fri','sat','sun'].forEach(d=>{const tb=document.getElementById(d+'_timebtn');if(tb)tb.textContent='시간';});weekData={startMonth:"",startDate:"",endMonth:"",endDate:"",dayTexts:[]};saveData();drawSchedule();}
